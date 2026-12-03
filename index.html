@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ClientHub – Gestionnaire de clients</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <div class="logo"><i>C</i>ClientHub</div>
+  <a href="#" class="on">▦ Tableau de bord</a>
+  <a href="#">☺ Clients</a>
+  <a href="#">✉ Messages</a>
+  <a href="#">▤ Factures</a>
+  <a href="#">⚙ Paramètres</a>
+  <div class="me"><div class="av" style="background:var(--brand)">AD</div><div>Admin<small>Gestionnaire</small></div></div>
+</aside>
+<main>
+  <header class="top">
+    <div><h1>Gestion des clients bienvenue</h1><p class="sub">Suivez vos clients et prospects en un coup d’œil.</p></div>
+    <button class="btn" id="add">+ Nouveau client</button>
+  </header>
+  <section class="stats" id="stats"></section>
+  <section class="card">
+    <div class="tools">
+      <input id="q" type="search" placeholder="Rechercher un nom, une entreprise, un e-mail…">
+      <select id="f"><option value="">Tous les statuts</option><option value="actif">Actif</option><option value="prospect">Prospect</option><option value="inactif">Inactif</option></select>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>Client</th><th>Contact</th><th>Statut</th><th>Chiffre d’affaires</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="empty" id="empty">Aucun client trouvé.</div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="form">
+    <h2>Nouveau client</h2>
+    <label for="n">Nom complet</label><input id="n" required>
+    <label for="c">Entreprise</label><input id="c" required>
+    <label for="e">E-mail</label><input id="e" type="email" required>
+    <label for="t">Téléphone</label><input id="t">
+    <label for="s">Statut</label><select id="s"><option value="actif">Actif</option><option value="prospect">Prospect</option><option value="inactif">Inactif</option></select>
+    <label for="r">Chiffre d’affaires (€)</label><input id="r" type="number" min="0" value="0">
+    <div class="row"><button type="button" class="btn ghost" id="cancel">Annuler</button><button class="btn" type="submit">Enregistrer</button></div>
+  </form>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
