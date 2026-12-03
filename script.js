@@ -18,7 +18,7 @@ function render(){
   const list=clients.filter(c=>(!f||c.s===f)&&(c.n+c.c+c.e).toLowerCase().includes(q));
   $("rows").innerHTML=list.map(c=>{
     const ini=c.n.split(" ").map(w=>w[0]).slice(0,2).join("").toUpperCase();
-    return `<tr><td><div class="who"><div class="av" style="background:${colors[c.id%colors.length]}">${esc(ini)}</div><div><b>${esc(c.n)}</b><small>${esc(c.c)}</small></div></div></td>
+    return `<tr><td><div class="who"><img class="av" src="images/avatar-${c.id%6+1}.svg" alt="${esc(ini)}"><div><b>${esc(c.n)}</b><small>${esc(c.c)}</small></div></div></td>
     <td>${esc(c.e)}<small style="display:block;color:var(--muted)">${esc(c.t||"—")}</small></td>
     <td><span class="badge ${c.s}">${label[c.s]}</span></td><td><b>${eur(c.r)}</b></td>
     <td><button class="del" data-id="${c.id}" title="Supprimer" aria-label="Supprimer">✕</button></td></tr>`}).join("");

@@ -4,23 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ClientHub – Gestionnaire de clients</title>
+<link rel="icon" href="images/logo.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <aside>
-  <div class="logo"><i>C</i>ClientHub</div>
+  <div class="logo"><img src="images/logo.svg" alt="">ClientHub</div>
   <a href="#" class="on">▦ Tableau de bord</a>
   <a href="#">☺ Clients</a>
   <a href="#">✉ Messages</a>
   <a href="#">▤ Factures</a>
   <a href="#">⚙ Paramètres</a>
-  <div class="me"><div class="av" style="background:var(--brand)">AD</div><div>Admin<small>Gestionnaire</small></div></div>
+  <div class="me"><img class="av" src="images/avatar-1.svg" alt=""><div>Admin<small>Gestionnaire</small></div></div>
 </aside>
 <main>
-  <header class="top">
-    <div><h1>Gestion des clients bienvenue</h1><p class="sub">Suivez vos clients et prospects en un coup d’œil.</p></div>
-    <button class="btn" id="add">+ Nouveau client</button>
-  </header>
+  <section class="hero">
+    <div class="hero-txt">
+      <h1>Gestion des clients</h1>
+      <p>Suivez vos clients et prospects en un coup d’œil, au même endroit.</p>
+      <button class="btn" id="add">+ Nouveau client</button>
+    </div>
+    <img src="images/hero.svg" alt="Illustration d’un tableau de bord client">
+  </section>
   <section class="stats" id="stats"></section>
   <section class="card">
     <div class="tools">
@@ -31,10 +36,9 @@
       <thead><tr><th>Client</th><th>Contact</th><th>Statut</th><th>Chiffre d’affaires</th><th></th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
-    <div class="empty" id="empty">Aucun client trouvé.</div>
+    <div class="empty" id="empty"><img src="images/empty.svg" alt=""><p>Aucun client trouvé.</p></div>
   </section>
 </main>
-
 <dialog id="dlg">
   <form method="dialog" id="form">
     <h2>Nouveau client</h2>
@@ -47,7 +51,6 @@
     <div class="row"><button type="button" class="btn ghost" id="cancel">Annuler</button><button class="btn" type="submit">Enregistrer</button></div>
   </form>
 </dialog>
-
 <script src="script.js"></script>
 </body>
 </html>
